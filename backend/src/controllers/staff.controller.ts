@@ -94,7 +94,10 @@ export const getStaff = async (req: Request, res: Response) => {
             });
         }
           
-        return res.status(200).json({ staff: Array.from(staffByUserId.values())})
+        return res.status(200).json({ 
+            staff: Array.from(staffByUserId.values()),
+            gyms: ownedGyms,
+        })
 
     } catch (error) {
         console.error("getStaff error:", error);

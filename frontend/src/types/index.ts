@@ -415,8 +415,16 @@ export type StaffMember = {
   memberships: StaffMembership[];
 };
 
+export type OwnedGym = {
+  id: string;
+  gymName: string;
+  city: string | null;
+  isActive: boolean;
+};
+
 export type GetStaffResponse = {
   staff: StaffMember[];
+  gyms: OwnedGym[];
 };
 
 export type InvitationStatus = "PENDING" | "ACCEPTED" | "REVOKED";
@@ -428,7 +436,7 @@ export type StaffInvitation = {
   createdAt: string;
   expiresAt: string;
   expired: boolean;
-  gyms: StaffGym;
+  gyms: StaffGym[];
 };
 
 export type GetInvitationsResponse = {

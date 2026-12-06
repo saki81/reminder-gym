@@ -21,6 +21,7 @@ import { ResetPasswordPage } from "../pages/auth/ResetPasswordPage";
 import { CreateGymPage } from "../pages/gym/CreateGymPage";
 import { GymPage } from "../pages/gym/GymPage";
 import { GymSettingsPage } from "../pages/gym/GymSettingsPage";
+import { StaffPage } from "../pages/staff/StaffPage";
 
 // App pages
 import { DashboardPage } from "../pages/dashboard/DashboardPage";
@@ -140,6 +141,14 @@ export function AppRouter() {
               path="/categories"
               element={<Layout><CategoryPage /></Layout>}
              />
+
+            <Route element={<RoleRoute allowedRoles={["OWNER"]} />}>
+              <Route 
+                 path="/staff" 
+                 element={<Layout><StaffPage /></Layout>} 
+             />
+
+             </Route>
           
             {/* Gym settings — OWNER + ADMIN */}
             <Route element={<RoleRoute allowedRoles={["OWNER", "ADMIN"]} />}> 

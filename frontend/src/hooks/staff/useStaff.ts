@@ -7,7 +7,7 @@ export const useStaff = () => {
         queryKey: ["staff", "members"],
         queryFn: async () => {
             const res = await staffApi.getStaff();
-            return res.data.staff;
+            return res.data;
         }
     })
 }
