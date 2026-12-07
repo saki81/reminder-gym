@@ -16,12 +16,14 @@ import { RegisterPage } from "../pages/auth/RegisterPage";
 import { ForgotPasswordPage } from "../pages/auth/ForgotPasswordPage";
 import { VerifyOtpPage } from "../pages/auth/OtpVeriffyPage";
 import { ResetPasswordPage } from "../pages/auth/ResetPasswordPage";
+import { AcceptInvitationPage } from "../pages/auth/AcceptInvitationPage";
 
 // Gym pages
 import { CreateGymPage } from "../pages/gym/CreateGymPage";
 import { GymPage } from "../pages/gym/GymPage";
 import { GymSettingsPage } from "../pages/gym/GymSettingsPage";
 import { StaffPage } from "../pages/staff/StaffPage";
+import { ProfilePage } from "../pages/profile/ProfilePage";
 
 // App pages
 import { DashboardPage } from "../pages/dashboard/DashboardPage";
@@ -95,6 +97,16 @@ export function AppRouter() {
              </AuthLayout>
           }
          />
+
+
+         <Route
+          path="/accept-invite" 
+          element={
+             <AuthLayout title="Staff invitation" subtitle="Join a gym team on Reminder Gym">
+                <AcceptInvitationPage />
+             </AuthLayout>
+          }
+         />
         
         {/* Protected authenticated users only*/}
         <Route element={<ProtectedRoute />}>
@@ -106,6 +118,8 @@ export function AppRouter() {
              path="/gym"
              element={<Layout><GymPage /></Layout>}
            />
+
+          <Route path="/profile" element={<Layout><ProfilePage /></Layout>} />
 
           {/* Admin routes per ADMIN ONLY */}
             <Route element={<RoleRoute allowedRoles={["ADMIN"]} />}>
