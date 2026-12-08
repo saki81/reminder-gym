@@ -76,7 +76,7 @@ export const ProfileInfoCard = () => {
                 </div>
 
                 {currentGym && (
-                    <div className="space-y-1">
+                    <div className="mb-4">
                       <dt className="text-muted-foreground">Current gym</dt>
                       <dd>{currentGym.gymName}</dd>
                     </div>
