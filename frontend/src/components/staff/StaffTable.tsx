@@ -93,7 +93,7 @@ export const StaffTable = () => {
   };
 
     return (
-         <Card className="p-0">
+     <Card className="p-0">
       {/* Filters */}
       <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center">
         <Input
