@@ -88,6 +88,7 @@ export function GymSwitcher() {
         
         <DropdownMenuGroup>
         {hasRole(["OWNER", "ADMIN"]) && (
+        <>
           <DropdownMenuItem
             onClick={() => navigate("/gym/create")}
             className="cursor-pointer"
@@ -95,8 +96,8 @@ export function GymSwitcher() {
             <Plus size={13} className="mr-2" />
             <span className="text-sm">New gym</span>
           </DropdownMenuItem>
-        )}
-        </DropdownMenuGroup>
+        
+      
         <DropdownMenuItem
           onClick={() => navigate("/gym/settings")}
           className="cursor-pointer"
@@ -104,7 +105,9 @@ export function GymSwitcher() {
           <Settings size={13} className="mr-2" />
           <span className="text-sm">Gym settings</span>
         </DropdownMenuItem>
-
+        </>
+        )}
+       </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

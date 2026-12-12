@@ -228,7 +228,7 @@ enum InvitationStatus {
 }
 
 model StaffInvitation {
-    id          String           @id @default(uuid())
+  id          String           @id @default(uuid())
  
   email       String
   tokenHash   String           @unique   

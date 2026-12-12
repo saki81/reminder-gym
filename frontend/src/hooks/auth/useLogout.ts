@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { authApi } from "@/api/authApi";
 import { useAuth } from "../shared/useAuth";
 import { useGym } from "../shared/useGym";
+import { hasPendingInvitation } from "@/utils/pendingInvitation";
 
 
 
@@ -18,7 +19,7 @@ export function useLogout() {
       logout();
       clearGym();
       queryClient.clear(); 
-      navigate("/login", { replace: true });
+      navigate(hasPendingInvitation() ? "/accept-invite" : "/login", { replace: true });
     },
   });
 }

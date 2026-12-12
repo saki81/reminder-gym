@@ -106,15 +106,18 @@ export const AcceptInvitationPage = () => {
            <p className="text-sm text-muted-foreground">
              You are logged in as <span className="font-medium">{user.email}</span>, but this
              invitation was sent to <span className="font-medium">{invitation.email}</span>.
-             Log out, then open the link from the email again.
+             Continue to log out of this account and accept the invitation with the invited email.
            </p>
            <Button
              variant="outline"
              className="w-full"
              disabled={isLoggingOut}
-             onClick={() => logout()}
+             onClick={() => {
+                savePendingInvitation(token)
+                logout()
+             }}
            >
-             {isLoggingOut ? "Logging out..." : "Log out"}
+             {isLoggingOut ? "Please wait..." : "Continue"}
            </Button>
          </div>
        );

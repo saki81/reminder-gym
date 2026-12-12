@@ -390,7 +390,7 @@ export const inviteStaff = async (req: Request, res: Response) => {
 export const getInvitations = async (req: Request, res: Response) => {
     try {
         const  invitations = await prisma.staffInvitation.findMany({
-            where: { invitateById: req.user!.userId, status: "PENDING" },
+            where: { invitedById: req.user!.userId, status: "PENDING" },
             include: invitationInclude,
             orderBy: { createdAt: "desc" },
         })
