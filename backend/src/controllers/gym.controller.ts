@@ -148,7 +148,8 @@ export const getMyGyms = async (req:Request, res:Response) => {
        const gyms = await prisma.admin.findMany({
           where: {
             userId,
-            gymId: { not: null }
+            gymId: { not: null },
+            isActive: true,
           },
           include: {
             gym: true

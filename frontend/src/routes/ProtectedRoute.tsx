@@ -1,10 +1,11 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { Loader2 } from "lucide-react";
-
 import { useAuth } from "../hooks/shared/useAuth";
+
 
 export function ProtectedRoute() {
   const { isLoading, user } = useAuth();
+  const location = useLocation();
 
   console.log(user);
   if (isLoading ) {
@@ -25,6 +26,10 @@ export function ProtectedRoute() {
   if (!user?.emailVerified) {
     return <Navigate to="/verify-otp" replace />;
   }
+
+  if (user.role === "STAFF" && !user.activeGymId && location.pathname !== "/no-access") {
+  return <Navigate to="/no-access" replace />;
+ }
 
   return <Outlet />;
 }

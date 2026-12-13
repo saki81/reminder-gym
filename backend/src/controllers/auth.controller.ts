@@ -378,9 +378,10 @@ export const getMe = async (req: Request, res: Response) => {
       user: {
         ...safeUser,
         role: activeAdmin?.role ?? "OWNER", 
-      },
-    });
-
+      }, 
+    }); 
+    
+  
        
     } catch (error) {
         console.error("getMe error:", error);

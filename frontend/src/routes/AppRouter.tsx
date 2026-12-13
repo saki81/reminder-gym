@@ -17,6 +17,7 @@ import { ForgotPasswordPage } from "../pages/auth/ForgotPasswordPage";
 import { VerifyOtpPage } from "../pages/auth/OtpVeriffyPage";
 import { ResetPasswordPage } from "../pages/auth/ResetPasswordPage";
 import { AcceptInvitationPage } from "../pages/auth/AcceptInvitationPage";
+import { NoAccessPage } from "@/pages/NoAccessPage";
 
 // Gym pages
 import { CreateGymPage } from "../pages/gym/CreateGymPage";
@@ -100,13 +101,23 @@ export function AppRouter() {
 
 
          <Route
-          path="/accept-invite" 
-          element={
+           path="/accept-invite" 
+           element={
              <AuthLayout title="Staff invitation" subtitle="Join a gym team on Reminder Gym">
                 <AcceptInvitationPage />
              </AuthLayout>
           }
          />
+
+
+         <Route 
+           path="/no-access"
+           element={
+             <AuthLayout title="No gym access" subtitle="Your access has been deactivated">
+                <NoAccessPage />
+             </AuthLayout>
+           }
+          />
         
         {/* Protected authenticated users only*/}
         <Route element={<ProtectedRoute />}>
