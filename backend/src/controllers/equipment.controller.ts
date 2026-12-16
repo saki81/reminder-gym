@@ -3,6 +3,13 @@ import { prisma } from "../lib/prisma.js";
 import { getGymAccess } from "../utils/gymAccess.js";
 
 
+const normalizeOptional = (value: unknown): string | null | undefined => {
+    if (value === undefined) return undefined;
+    if (typeof value !== "string") return null;
+    return value.trim() || null;
+}
+
+
 export const createEquipment = async (req:Request, res: Response) => {
     try {
 
@@ -28,13 +35,14 @@ export const createEquipment = async (req:Request, res: Response) => {
 
         const {
             name,
-            brand,
-            model,
-            inventoryNumber,
-            serialNumber,
             serviceIntervalDays,
             categoryId
         } = req.body;
+
+        const brand = normalizeOptional(req.body.brand);
+        const model = normalizeOptional(req.body.model);
+        const inventoryNumber = normalizeOptional(req.body.inventoryNumber);
+        const serialNumber = normalizeOptional(req.body.serialNumber);
 
         // Category must belong to the same gym
         const category = await prisma.category.findFirst({
@@ -66,7 +74,7 @@ export const createEquipment = async (req:Request, res: Response) => {
         const equipment = await prisma.equipment.create({
              
             data: {
-                name,
+                name: typeof name === "string" ? name.trim() : name,
                 brand,
                 model,
                 inventoryNumber,
@@ -91,6 +99,12 @@ export const createEquipment = async (req:Request, res: Response) => {
         return res.status(201).json({ message: "Equipment created successfully", equipment})
         
     } catch (error: any) {
+
+        if (error?.code === "P2002") {
+            return res.status(409).json({ message: "Inventory number aready exists" })
+        }
+
+         console.error("createEquipment error:", error);
         return res.status(500).json({ message: error.message})
     }
 };
@@ -151,6 +165,7 @@ export const getEquipments = async (req:Request, res:Response) => {
 
        
     } catch (error: any) {
+         console.error("getEquipments error:", error);
         return res.status(500).json({ message: error.message})
     }
 };
@@ -208,6 +223,7 @@ export const getEquipmentById = async (req:Request, res:Response) => {
            return res.status(200).json({ equipment });
         
        } catch (error: any) {
+           console.error("getEquipmentById error:", error);
            return res.status(500).json({ message: error.message})
        }
 };
@@ -248,13 +264,14 @@ export const updateEquipment = async (req:Request, res:Response) => {
 
         const {
            name,
-           brand,
-           model,
-           inventoryNumber,
-           serialNumber,
            serviceIntervalDays,
            categoryId
         } = req.body;
+
+        const brand = normalizeOptional(req.body.brand);
+        const model = normalizeOptional(req.body.model);
+        const inventoryNumber = normalizeOptional(req.body.inventoryNumber);
+        const serialNumber = normalizeOptional(req.body.serialNumber);
 
         if (categoryId) {
           
@@ -296,7 +313,7 @@ export const updateEquipment = async (req:Request, res:Response) => {
             },
 
             data: {
-               name,
+               name: typeof name === "string" ? name.trim() : name,
                brand,
                model,
                inventoryNumber,
@@ -328,7 +345,11 @@ export const updateEquipment = async (req:Request, res:Response) => {
         return res.status(200).json({ message: "Equipment updated successfully", equipment})
 
       } catch (error: any) {
+           if (error?.code === "P2002") {
+              return res.status(409).json({ message: "Inventory number already exists" });
+        }
         
+           console.error("updateEquipment error:", error);
            return res.status(500).json({ message: error.message });
       }
 };
@@ -339,9 +360,7 @@ export const deleteEquipment = async (req: Request, res: Response) => {
         const userId = req.user?.userId;
 
         if (!userId) {
-            return res.status(401).json({
-                message: "Unauthorized"
-            });
+            return res.status(401).json({ message: "Unauthorized" });
         }
 
         const gymAccess = await getGymAccess(userId, {
@@ -350,9 +369,7 @@ export const deleteEquipment = async (req: Request, res: Response) => {
         });
 
         if (!gymAccess) {
-            return res.status(403).json({
-                message: "Access denied"
-            });
+            return res.status(403).json({ message: "Access denied" });
         }
 
         const { gymId } = gymAccess;
@@ -366,9 +383,7 @@ export const deleteEquipment = async (req: Request, res: Response) => {
         });
 
         if (!equipment) {
-            return res.status(404).json({
-                message: "Equipment not found"
-            });
+            return res.status(404).json({ message: "Equipment not found" });
         }
 
         await prisma.equipment.delete({
@@ -382,10 +397,8 @@ export const deleteEquipment = async (req: Request, res: Response) => {
         });
 
     } catch (error: any) {
-
-        return res.status(500).json({
-            message: error.message
-        });
+        console.error("deleteEquipment error:", error);
+        return res.status(500).json({ message: error.message });
 
     }
 };
