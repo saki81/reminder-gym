@@ -57,29 +57,43 @@ export type UpdateGym = Partial<CreateGym>;
 
 
 // Equipment
-
 export type Equipment = {
   id: string;
   name: string;
-  brand?: string;
-  model?: string;
+  brand: string | null;
+  model: string | null;
+  inventoryNumber: string | null;
+  serialNumber: string | null;
+  serviceIntervalDays: number;
   categoryId: string;
-  category?: Category;
-  gymId: string;
   userId: string;
+  gymId: string;
   createdAt: string;
   updatedAt: string;
-};
-
-export type CreateEquipment = {
-   name: string;
-   brand?: string;
-   model?: string;
-   categoryId: string;
-   gymId: string;
+  category: { id: string; name: string };
+  user?: { id: string; name: string | null; email: string };
+  _count?: { maintenances: number };
 }
+ 
 
-export type UpdateEquipment = Partial<CreateEquipment>;
+export type EquipmentPayload = {
+  name: string;
+  categoryId: string;
+  brand?: string;
+  model?: string;
+  inventoryNumber?: string;
+  serialNumber?: string;
+  serviceIntervalDays?: number;
+}
+ 
+export type GetEquipmentsResponse = {
+  equipments: Equipment[];
+}
+ 
+export type EquipmentActionResponse = {
+  message: string;
+  equipment: Equipment;
+}
  
 
 // Category
