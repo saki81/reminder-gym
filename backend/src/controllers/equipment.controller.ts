@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { getGymAccess } from "../utils/gymAccess.js";
 
@@ -131,14 +132,38 @@ export const getEquipments = async (req:Request, res:Response) => {
 
         const { gymId } = gymAccess;
 
-        const equipments = await prisma.equipment.findMany({
+        const search = typeof req.query.search === "string" ? req.query.search.trim().slice(0, 100) : "";
 
-            where: {
-                gymId
-            },
+        const categoryId = typeof req.query.categoryId === "string" ? req.query.categoryId : "";
 
-            include: {
+         
+        const where: Prisma.EquipmentWhereInput = { gymId };
 
+        if (categoryId) {
+            where.categoryId = categoryId;
+        }
+
+        if (search) {
+            where.OR = [
+                { name: { contains: search, mode: "insensitive" } },
+                { brand: { contains: search, mode: "insensitive" } },
+                { model: { contains: search, mode: "insensitive" } },
+                { inventoryNumber: { contains: search, mode: "insensitive" } },
+                { serialNumber: { contains: search, mode: "insensitive" } },
+            ];
+        }
+
+        const isPaginated = req.query.page !== undefined || req.query.limit !== undefined;
+
+        const page = Math.max(parseInt(req.query.page as string) || 1, 1);
+        const limit = Math.min(Math.max(parseInt(req.query.limit as string) || 12, 1), 50);
+
+        const [equipments, total] = await Promise.all([     
+            prisma.equipment.findMany({
+
+              where,
+
+              include: {
                 category: true,
                 user: {
                     select: {
@@ -147,7 +172,7 @@ export const getEquipments = async (req:Request, res:Response) => {
                         email: true
                     }
                 },
-            _count: {
+                _count: {
                     select: {
                         maintenances: true
                     }
@@ -155,13 +180,19 @@ export const getEquipments = async (req:Request, res:Response) => {
 
             },
 
-            orderBy: {
-                createdAt: "desc"
-            }
+            orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+            
+            ...(isPaginated ? { skip: (page - 1) * limit, take: limit } : {})
+        }),
+        prisma.equipment.count({ where })
+      ]);  
 
+        return res.status(200).json({ 
+            equipments,
+            pagination: isPaginated
+                ? { total, page, limit, totalPages: Math.max(Math.ceil(total / limit), 1)}
+                : { total, page: 1, limit: total, totalPages: 1 }, 
         });
-
-        return res.status(200).json({ equipments });
 
        
     } catch (error: any) {
