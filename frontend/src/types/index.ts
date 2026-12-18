@@ -85,9 +85,24 @@ export type EquipmentPayload = {
   serialNumber?: string;
   serviceIntervalDays?: number;
 }
+
+export type EquipmentPagination = {
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+export type GetEquipmentsParams = {
+  page?: number;
+  limit?: number;
+  search?: string;
+  categoryId?: string;
+}
  
 export type GetEquipmentsResponse = {
   equipments: Equipment[];
+  pagination: EquipmentPagination;
 }
  
 export type EquipmentActionResponse = {

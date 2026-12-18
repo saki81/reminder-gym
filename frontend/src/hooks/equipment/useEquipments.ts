@@ -1,19 +1,20 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { equipmentApi } from "@/api/equipmentApi";
 import { useGym } from "../shared/useGym";
-import type { Equipment } from "@/types";
+import type { GetEquipmentsParams, GetEquipmentsResponse} from "@/types";
 
 
-export function useEquipments() {
+export function useEquipments(params?: GetEquipmentsParams) {
     const { currentGym } = useGym();
 
     return useQuery({
 
-        queryKey: ["equipment", currentGym?.id],
+        queryKey: ["equipment", "list", currentGym?.id, params ?? null],
         queryFn: async () => {
-            const res = await equipmentApi.getEquipments();
-            return res.data.equipments as Equipment[];
+            const res = await equipmentApi.getEquipments(params);
+            return res.data as GetEquipmentsResponse;
         },
         enabled: !!currentGym,
+        placeholderData: keepPreviousData,
     });
   }

@@ -1,10 +1,10 @@
 import { apiClient } from "./clientApi";
-import type { EquipmentPayload } from "@/types";
+import type { EquipmentPayload, GetEquipmentsParams } from "@/types";
 
 
 export const equipmentApi = {
 
-    getEquipments: () => apiClient.get("/equipment"),
+    getEquipments: (params?: GetEquipmentsParams) => apiClient.get("/equipment", { params }),
 
     getEquipment: (id: string) => apiClient.get(`/equipment${id}`),
 
