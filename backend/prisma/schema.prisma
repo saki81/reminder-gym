@@ -125,7 +125,7 @@ model Equipment {
   inventoryNumber  String?
   serialNumber  String?
 
-  serviceIntervalDays   Int   @default(180)
+  serviceIntervalDays   Int?   @default(180)
 
   categoryId String
   category   Category  @relation(fields: [categoryId], references: [id])

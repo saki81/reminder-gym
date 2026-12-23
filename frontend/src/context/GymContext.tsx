@@ -3,7 +3,7 @@ import type { Gym } from "@/types";
 import { setActiveGymId } from "@/utils/activeGym";
 
 type GymContextType = {
-    currentGym: Gym | null;
+    currentGym: Gym | null ;
     setCurrentGym: (gym: Gym) => void;
     clearGym: () => void;
 }

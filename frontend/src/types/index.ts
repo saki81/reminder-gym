@@ -64,7 +64,7 @@ export type Equipment = {
   model: string | null;
   inventoryNumber: string | null;
   serialNumber: string | null;
-  serviceIntervalDays: number;
+  serviceIntervalDays: number | null;
   categoryId: string;
   userId: string;
   gymId: string;
@@ -83,7 +83,7 @@ export type EquipmentPayload = {
   model?: string;
   inventoryNumber?: string;
   serialNumber?: string;
-  serviceIntervalDays?: number;
+  serviceIntervalDays?: number | null; // null = without regular servicing
 }
 
 export type EquipmentPagination = {
@@ -92,7 +92,7 @@ export type EquipmentPagination = {
   limit: number;
   totalPages: number;
 }
-
+// without parameters, backend returns the entire list
 export type GetEquipmentsParams = {
   page?: number;
   limit?: number;
