@@ -86,7 +86,7 @@ export const equipmentSchema = z.object({
 
     serialNumber: z.string().trim().max(100).optional().or(z.literal("")),
 
-    serviceIntervalDays: z.number().int().min(1).max(3650).optional(),
+    serviceIntervalDays: z.number().int().min(1).max(3650).nullable().optional(),
 });
 
 

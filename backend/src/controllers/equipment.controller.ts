@@ -405,6 +405,7 @@ export const deleteEquipment = async (req: Request, res: Response) => {
 
         const { gymId } = gymAccess;
         const { equipmentId } = req.params;
+        
 
         const equipment = await prisma.equipment.findFirst({
             where: {
