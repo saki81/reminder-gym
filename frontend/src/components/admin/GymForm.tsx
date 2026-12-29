@@ -90,12 +90,12 @@ export const GymForm = ({
             control={control}
             render={({ field }) => (
               <Select value={field.value} onValueChange={(value) => field.onChange(value ?? "")}>
-                <SelectTrigger id="owner" aria-invalid={!!errors.ownerId}>
+                <SelectTrigger className="w-full" id="owner" aria-invalid={!!errors.ownerId}>
                   <SelectValue
                     placeholder={usersLoading ? "Loading users..." : "Select an owner"}
                   />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent alignItemWithTrigger={false}>
                   {usersData?.users.map((user) => (
                     <SelectItem key={user.id} value={user.id}>
                       {user.name ?? user.email} ({user.email})

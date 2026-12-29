@@ -162,7 +162,11 @@ export type UpdateMaintenance = Partial<CreateMaintenance>;
 export interface AdminUserGymInfo {
   id: string;
   gymName: string;
-  city: string;
+  city: string | null;
+}
+
+export interface AdminUserGymAccess extends AdminUserGymInfo {
+  role: Role;                   // "ADMIN" | "OWNER" | "STAFF"
 }
 
 export type AdminUser = {
@@ -174,7 +178,8 @@ export type AdminUser = {
   activeGymId: string | null;
   createdAt: string;
   updatedAt: string;
-  gyms: AdminUserGymInfo[]; 
+  gyms: AdminUserGymAccess[]; 
+  isPlatformAdmin: boolean; 
 }
 
 export type AdminUserBasic = {
@@ -215,8 +220,9 @@ export type GetUsersResponse = {
 
 export type AdminUserAdminEntryRaw = {
   id: string;
-  gymId: string;
-  gym?: AdminUserGymInfo;
+  role: Role;
+  gymId: string | null;
+  gym?: AdminUserGymInfo | null;
 }
  
 export type AdminUserRaw = {
@@ -244,13 +250,13 @@ export type AdminUserGymInfoDetail = AdminUserGymInfo & {
   createdAt: string;
 }
 
-export type AdminUserAdminEntryDetailRaw = {
+export type AdminUserEntryDetailRaw = {
   id: string;
   gymId: string;
   gym?: AdminUserGymInfoDetail;
 }
 
-export type AdminUserDetailRaw = {
+export type AdminUserAdminEntryDetailRaw = {
   id: string;
   email: string;
   name: string | null;
@@ -277,10 +283,15 @@ export type AdminGymCounts = {
   maintenances: number;
 }
 
+export type AdminGymStaffCount = {
+  total: number;
+  active: number;
+}
+
 export type AdminGym = {
   id: string;
   gymName: string;
-  city: string;
+  city: string | null;
   isActive: boolean;
   createdAt: string;
   owner: AdminGymOwnerInfo | null;
@@ -290,18 +301,19 @@ export type AdminGym = {
 export type AdminGymDetail = {
   id: string;
   gymName: string;
-  city: string;
+  city: string | null;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
   owner: (AdminGymOwnerInfo & { userId: string }) | null;
   counts: AdminGymCounts;
+  staff: AdminGymStaffCount;
 }
 
 export type AdminGymBasic = {
   id: string;
   gymName: string;
-  city: string;
+  city: string | null;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
@@ -327,13 +339,13 @@ export type GetGymsResponse = {
 
 export type CreateGymPayload = {
   gymName: string;
-  city: string;
+  city?: string;
   ownerId: string;
 }
 
 export type UpdateGymPayload = {
   gymName: string;
-  city: string;
+  city?: string;
 }
 
 export type AdminGymAdminEntryRaw = {
@@ -343,7 +355,7 @@ export type AdminGymAdminEntryRaw = {
 export type AdminGymRaw = {
   id: string;
   gymName: string;
-  city: string;
+  city: string | null;
   isActive: boolean;
   createdAt: string;
   admins: AdminGymAdminEntryRaw[];
@@ -352,7 +364,6 @@ export type AdminGymRaw = {
 
 export type GetGymsResponseRaw = {
   gyms: AdminGymRaw[];
-// pagination: Omit<PaginationMeta, "hasNextPage" | "hasPreviousPage">;
   pagination: PaginationMeta;
 }
 
@@ -364,12 +375,13 @@ export type AdminGymDetailAdminEntryRaw = {
 export type AdminGymDetailRaw = {
   id: string;
   gymName: string;
-  city: string;
+  city: string | null;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
   admins: AdminGymDetailAdminEntryRaw[];
   _count: AdminGymCounts;
+  staff: AdminGymStaffCount;
 }
 
 export type GetGymByIdResponseRaw = {

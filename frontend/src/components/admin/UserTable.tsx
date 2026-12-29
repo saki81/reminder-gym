@@ -99,10 +99,10 @@ export const UserTable = ({ onViewDetails }: UserTableProps) => {
         />
  
         <Select value={status} onValueChange={handleStatusChange}>
-          <SelectTrigger className="w-70">
+          <SelectTrigger className="w-full sm:w-74">
             <SelectValue placeholder="Status" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent alignItemWithTrigger={false} className="w-full sm:w-74">
             <SelectItem value="all">Svi statusi</SelectItem>
             <SelectItem value="active">Aktivni</SelectItem>
             <SelectItem value="inactive">Neaktivni</SelectItem>

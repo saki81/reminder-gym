@@ -75,8 +75,13 @@ export const GymDetailsSheet = ({ gymId, open, onOpenChange }: GymDeatailsSheetP
 
                    <div className="grid grid-cols-2 gap-4 border-t pt-4 text-sm">
                     <div>
-                     <p className="text-muted-foreground">Admins</p>
-                     <p>{gym.counts.admins}</p>
+                     <p className="text-muted-foreground">Staff</p>
+                     <p>
+                      {gym.staff.total}
+                      {gym.staff.total > 0 && (
+                         <span className="text-muted-foreground"> ({gym.staff.active} active) </span>
+                      )}
+                     </p>
                     </div>
                    <div>
                      <p className="text-muted-foreground">Equipment</p>

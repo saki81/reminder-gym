@@ -33,6 +33,7 @@ import { useDeleteGym } from "@/hooks/admin/useDeleteGym";
 const PAGE_SIZE = 12;
 
 type EditableGym = Pick<AdminGym, "id" | "gymName" | "city">;
+
 type FormDialogState = { mode: "create" } | { mode: "edit"; gym: EditableGym } | null;
 
 interface GymTableProps {
@@ -100,7 +101,7 @@ export const GymTable = ({ onViewDetails }: GymTableProps) => {
     <Card className="p-0">
       {/* Filters */}
       <div className="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-3 ">
           <Input
             placeholder="Search by gym name..."
             value={search}
@@ -109,10 +110,10 @@ export const GymTable = ({ onViewDetails }: GymTableProps) => {
           />
 
           <Select value={status} onValueChange={handleStatusChange}>
-            <SelectTrigger className="w-70">
+            <SelectTrigger className="w-full sm:w-74">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent alignItemWithTrigger={false} >
               <SelectItem value="all">All statuses</SelectItem>
               <SelectItem value="active">Active</SelectItem>
               <SelectItem value="inactive">Inactive</SelectItem>

@@ -61,7 +61,7 @@ export const GymCard = ({
 
             {/* Actions */}
             <div className="flex items-center gap-2 shrink-0">
-             {isActive ? (
+             {isActive  ? (
               <Check size={18} className="text-primary" />
               ) : (
                 <Button
@@ -74,7 +74,7 @@ export const GymCard = ({
                  Switch
                </Button>
               )}
-             {canManage && (
+              {canManage && ( 
               < Link to="/gym/settings">
                <Button
                  variant="ghost"

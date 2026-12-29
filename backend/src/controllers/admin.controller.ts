@@ -486,7 +486,8 @@ export const getGymById = async (req: Request, res: Response) => {
       });
     }
 
-    const gym = await prisma.gym.findUnique({
+    const [gym, staffTotal, staffActive] = await Promise.all([
+      prisma.gym.findUnique({
       where: {
         id,
       },
@@ -500,21 +501,11 @@ export const getGymById = async (req: Request, res: Response) => {
         updatedAt: true,
 
         admins: {
-          where: {
-            role: "OWNER",
-            isOwner: true,
-          },
+          where: { role: "OWNER", isOwner: true },
 
           select: {
             userId: true,
-
-            user: {
-              select: {
-                id: true,
-                name: true,
-                email: true,
-              },
-            },
+            user: { select: { id: true, name: true,  email: true, } },
           },
         },
 
@@ -527,7 +518,10 @@ export const getGymById = async (req: Request, res: Response) => {
           },
         },
       },
-    });
+    }),
+    prisma.admin.count({ where: { gymId: id, role: "STAFF" } }),
+    prisma.admin.count({ where: { gymId: id, role: "STAFF", isActive: true } }),
+  ]);
 
      if (!gym) {
       return res.status(404).json({
@@ -536,7 +530,7 @@ export const getGymById = async (req: Request, res: Response) => {
     }
 
     return res.status(200).json({
-      gym,
+      gym: { ...gym, staff: { total: staffTotal, active: staffActive} },
     });
   } catch (error) {
     console.error("getGymById error:", error);

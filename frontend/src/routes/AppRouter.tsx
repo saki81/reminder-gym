@@ -166,8 +166,9 @@ export function AppRouter() {
               path="/categories"
               element={<Layout><CategoryPage /></Layout>}
              />
-
-            <Route element={<RoleRoute allowedRoles={["OWNER"]} />}>
+            
+             {/* Staff — OWNER + ADMIN */}
+            <Route element={<RoleRoute allowedRoles={["OWNER", "ADMIN"]} />}>
               <Route 
                  path="/staff" 
                  element={<Layout><StaffPage /></Layout>} 

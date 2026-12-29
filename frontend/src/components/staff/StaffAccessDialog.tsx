@@ -12,7 +12,7 @@ interface StaffAccessDialogProps {
   gyms: OwnedGym[];
 }
 
-// Roditelj prosljeđuje `key` (npr. `access-${userId}`) da se izbor resetuje za svakog radnika
+
 export const StaffAccessDialog = ({
   open,
   onOpenChange,

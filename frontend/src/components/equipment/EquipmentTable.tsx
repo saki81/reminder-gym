@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader2, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Search, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "../ui/button";
 import { Card } from "@/components/ui/card";
@@ -26,14 +26,16 @@ import { useEquipments } from "@/hooks/equipment/useEquipments";
 import { useDebouncedValue } from "@/hooks/shared/useDebouncedValue";
 import { useDeleteEquipment } from "@/hooks/equipment/useDeleteEquipment";
 import type { Equipment } from "@/types";
-import { EquipmentFormDialog } from "./EquipmentFormDialog";
+
 
 const PAGE_SIZE = 12;
 
-type FormDialogState = { mode: "create" } | { mode: "edit"; equipment: Equipment } | null;
 
+interface EquipmentTableProps {
+  onEdit: (equipment: Equipment) => void
+}
 
-export const EquipmentTable = () => {
+export const EquipmentTable = ({ onEdit }: EquipmentTableProps) => {
     const { hasRole } = useAuth();
     // Backend: delete equipment is solo OWNER (create and update: STAFF and OWNER)
     const canDelete = hasRole(["OWNER"]);
@@ -46,8 +48,6 @@ export const EquipmentTable = () => {
     const [categoryId, setCategoryId] = useState("all");
     const [pendingId, setPendingId] = useState<string | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<{ id: string; label: string } | null>(null);
-    const [formDialog, setFormDialog] = useState<FormDialogState>(null);
-    const [dialogKey, setDialogKey] = useState(0); // new key = the form is resets every time it is opened
 
     const search = useDebouncedValue(searchInput.trim(), 400);
 
@@ -62,11 +62,6 @@ export const EquipmentTable = () => {
     const totalPages = data?.pagination.totalPages ?? 1;
     const hasFilters = search !== "" || categoryId !== "all";
 
-
-    const openDialog = (state: Exclude<FormDialogState, null>) => {
-        setDialogKey((k) => k + 1);
-        setFormDialog(state);
-    };
 
     const handleDelete = () => {
         if (!deleteTarget) return;
@@ -110,22 +105,18 @@ export const EquipmentTable = () => {
               setPage(1);
             }}
           >
-            <SelectTrigger className="w-full sm:w-52">
-              <SelectValue>{(value: string | null) => categoryLabel(value)}</SelectValue>
+            <SelectTrigger className="w-full sm:w-74">
+              <SelectValue >{(value: string | null) => categoryLabel(value)}</SelectValue>
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent alignItemWithTrigger={false} >
               <SelectItem value="all">All categories</SelectItem>
               {categories.map((category) => (
-                <SelectItem key={category.id} value={category.id}>
+                <SelectItem  key={category.id} value={category.id}>
                   {category.name}
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
-          <Button onClick={() => openDialog({ mode: "create" })}>
-            <Plus className="mr-2 h-4 w-4" />
-            Add equipment
-          </Button>
         </div>
  
         {isLoading ? (
@@ -180,16 +171,16 @@ export const EquipmentTable = () => {
                       </TableCell>
                       <TableCell>{item._count?.maintenances ?? 0}</TableCell>
                       <TableCell>
-                        <div className="flex justify-end gap-1">
-                          <Button
+                       <div className="flex justify-end gap-1">
+                         <Button
                             variant="ghost"
                             size="sm"
                             disabled={isRowPending}
-                            onClick={() => openDialog({ mode: "edit", equipment: item })}
+                            onClick={() => onEdit(item)}
                           >
                             <Pencil className="mr-1 h-4 w-4" />
                             Edit
-                          </Button>
+                          </Button> 
                           {canDelete && (
                             <Button
                               variant="ghost"
@@ -200,9 +191,9 @@ export const EquipmentTable = () => {
                             >
                               <Trash2 className="mr-1 h-4 w-4" />
                               Delete
-                            </Button>
+                            </Button> 
                           )}
-                        </div>
+                        </div> 
                       </TableCell>
                     </TableRow>
                   );
@@ -237,16 +228,6 @@ export const EquipmentTable = () => {
           </>
         )}
       </Card>
- 
-      <EquipmentFormDialog
-        key={dialogKey}
-        open={formDialog !== null}
-        onOpenChange={(open) => {
-          if (!open) setFormDialog(null);
-        }}
-        mode={formDialog?.mode ?? "create"}
-        equipment={formDialog?.mode === "edit" ? formDialog.equipment : undefined}
-      />
  
       <ConfirmDialog
         open={deleteTarget !== null}

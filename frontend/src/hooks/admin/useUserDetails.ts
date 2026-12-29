@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { adminApi } from "@/api/adminApi";
+import { mapAdminEntries } from "@/utils/mapAdminEntries";
 import type { AdminUserDetail } from "@/types/index";
 
 export const useUserDetails = (id: string | null) => {
@@ -19,7 +20,7 @@ export const useUserDetails = (id: string | null) => {
                 activeGymId: raw.activeGymId,
                 createdAt: raw.createdAt,
                 updatedAt: raw.updatedAt,
-                gyms: raw.admins.map((a) => a.gym).filter((g): g is NonNullable<typeof g> => !!g),
+                 ...mapAdminEntries(raw.admins),
 
             };
 

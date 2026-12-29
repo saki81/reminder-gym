@@ -57,6 +57,7 @@ export const UserDetailsSheet = ({
                     <div className="space-y-1">
                        <p className="text-sm text-muted-foreground">Email</p>
                        <p className="font-medium">{user.email}</p>
+                      
                     </div>
 
                     <div className="flex flex-wrap gap-2">
@@ -78,8 +79,11 @@ export const UserDetailsSheet = ({
                             </p>
                         </div>
                     )}
-                                  <div className="space-y-1">
-                <p className="text-sm text-muted-foreground">Teretane</p>
+              <div className="space-y-1">
+                <p className="text-sm text-muted-foreground">Gyms and roles</p>
+
+                {user.isPlatformAdmin && <Badge>PlatformAdmin</Badge>}
+
                 {user.gyms.length === 0 ? (
                   <p className="text-sm">—</p>
                 ) : (
@@ -89,8 +93,13 @@ export const UserDetailsSheet = ({
                         key={g.id}
                         className="rounded-md border p-2 text-sm"
                       >
-                        <p className="font-medium">{g.gymName}</p>
-                        <p className="text-muted-foreground">{g.city}</p>
+                        <div className="min-w-0">
+                          <p className="truncate font-medium">{g.gymName}</p>
+                          <p className="text-muted-foreground">{g.city ?? "-"}</p>
+                        </div>
+                        <Badge variant={g.role === "OWNER" ? "default" : "default" }>
+                           { g.role }
+                        </Badge>
                       </li>
                     ))}
                   </ul>

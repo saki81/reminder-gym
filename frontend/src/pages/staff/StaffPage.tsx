@@ -29,7 +29,7 @@ export const StaffPage = () => {
           </p>
         </div>
  
-        <Button size="sm" disabled={!hasActiveGym} onClick={() => setInviteOpen(true)}>
+        <Button size="sm" disabled={!hasActiveGym && hasActiveGym} onClick={() => setInviteOpen(true)}>
           <Plus size={14} className="mr-1.5" />
           Invite staff
         </Button>

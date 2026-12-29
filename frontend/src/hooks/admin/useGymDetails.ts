@@ -20,6 +20,7 @@ export const useGymDetails = (id?: string | null) => {
              updatedAt: raw.updatedAt,
              owner: ownerEntry ? { userId: ownerEntry.userId, ...ownerEntry.user } : null,
              counts: raw._count,
+             staff: raw.staff
            };
            return gym
         },

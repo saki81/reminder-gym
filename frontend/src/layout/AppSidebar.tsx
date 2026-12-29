@@ -47,7 +47,7 @@ const NAV_ITEMS: NavItem[] = [
   { to:     "/staff",
     label:  "Staff",
     icon:   Users,
-    roles: ["OWNER"],
+    roles: ["OWNER", "ADMIN"],
   },
   {
     to:    "/gym/settings",

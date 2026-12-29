@@ -9,7 +9,7 @@ import type { UseFormSetError } from "react-hook-form";
 interface EditableGym {
    id: string;
    gymName: string;
-   city: string;
+   city: string | null;
 }
 
 interface GymFormDialogProps {
@@ -29,7 +29,7 @@ export const GymFormDialog = ({ open, onOpenChange, mode, gym}: GymFormDialogPro
       if (mode === "create") {
         const payload = {
            gymName: data.gymName,
-           city: data.city ?? "",
+           city: data.city?.trim() || undefined,
            ownerId: data.ownerId ?? "",
         };
         createGym.mutate(payload, {
@@ -38,8 +38,9 @@ export const GymFormDialog = ({ open, onOpenChange, mode, gym}: GymFormDialogPro
         })
       } else if (gym) {
          const payload = {
+            id: gym.id,
             gymName: data.gymName,
-            city: data.city ?? "",
+            city: data.city?.trim() || undefined,
          };
          updateGym.mutate({ id: gym.id, payload},
             {
@@ -65,7 +66,7 @@ export const GymFormDialog = ({ open, onOpenChange, mode, gym}: GymFormDialogPro
 
       <GymForm 
         mode={mode}
-        defaultValues={gym}
+        defaultValues={gym && { gymName: gym.gymName, city: gym.city ?? "" }}
         onSubmit={handleSubmit}
         isPending={isPending}
         onCancel={() => onOpenChange(false)}

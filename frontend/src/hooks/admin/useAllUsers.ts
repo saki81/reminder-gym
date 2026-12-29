@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { adminApi } from "@/api/adminApi";
+import { mapAdminEntries } from "@/utils/mapAdminEntries";
 import type { AdminUser, GetUsersParams } from "@/types/index";
  
 export const useAllUsers = (params: GetUsersParams) => {
@@ -18,7 +19,7 @@ export const useAllUsers = (params: GetUsersParams) => {
          activeGymId: u.activeGymId,
          createdAt: u.createdAt,
          updatedAt: u.updatedAt,
-         gyms: u.admins.map((a) => a.gym).filter((g): g is NonNullable<typeof g> => !!g)
+        ...mapAdminEntries(u.admins),
       }))
 
       return { users, pagination: raw.pagination}
