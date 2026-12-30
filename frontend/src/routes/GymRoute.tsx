@@ -17,7 +17,7 @@ export function GymRoute(){
 
 
    // ADMIN bypasses gym requirement — they manage the whole platform
-   if (hasRole(["ADMIN", "OWNER" ])) return <Outlet />
+   if (hasRole([ "OWNER" ])) return <Outlet />
 
    // User has a gym → proceed
    //if (user && user.activeGymId !== undefined) return <Outlet />

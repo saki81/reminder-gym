@@ -26,7 +26,7 @@ export function useLogin() {
              login(user)
 
              toast.success(`Welcome back, ${user.name ?? user.email ?? ""}!`)
-             navigate("/gym", { replace: true });
+             navigate(user.role === "ADMIN" ? "/admin" : "/gym", { replace: true });
         }
     });
 }

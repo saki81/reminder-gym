@@ -27,8 +27,12 @@ export function ProtectedRoute() {
     return <Navigate to="/verify-otp" replace />;
   }
 
+  if (user.role === "ADMIN" && !location.pathname.startsWith("/admin")) {
+    return <Navigate to="/admin" replace />
+  }
+
   if (user.role === "STAFF" && !user.activeGymId && location.pathname !== "/no-access") {
-  return <Navigate to="/no-access" replace />;
+    return <Navigate to="/no-access" replace />;
  }
 
   return <Outlet />;

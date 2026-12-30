@@ -252,11 +252,12 @@ export type AdminUserGymInfoDetail = AdminUserGymInfo & {
 
 export type AdminUserEntryDetailRaw = {
   id: string;
-  gymId: string;
-  gym?: AdminUserGymInfoDetail;
+  role: Role;
+  gymId: string | null;
+  gym?: AdminUserGymInfoDetail | null;
 }
 
-export type AdminUserAdminEntryDetailRaw = {
+export type AdminUserDetailRaw = {
   id: string;
   email: string;
   name: string | null;
@@ -266,7 +267,7 @@ export type AdminUserAdminEntryDetailRaw = {
   activeGymId: string | null;
   createdAt: string;
   updatedAt: string;
-  admins: AdminUserAdminEntryDetailRaw[];
+  admins: AdminUserEntryDetailRaw[];
 }
 
 // ADMIN gyms

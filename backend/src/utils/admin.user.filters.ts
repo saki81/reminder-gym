@@ -15,6 +15,8 @@ export const buildAdminUserFilters =({
 }: AdminUserFilterParams): Prisma.UserWhereInput => {
     const where: Prisma.UserWhereInput = {};
 
+    
+
     if (search) {
         where.OR = [
             {

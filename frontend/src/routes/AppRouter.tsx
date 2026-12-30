@@ -29,7 +29,6 @@ import { ProfilePage } from "../pages/profile/ProfilePage";
 // App pages
 import { DashboardPage } from "../pages/dashboard/DashboardPage";
 import { EquipmentPage } from "../pages/equipment/EquipmentPage";
-import { EquipmentDetailPage } from "../pages/equipment/EquipmentDetailPage";
 import { MaintenancePage } from "../pages/maintenance/MaintenancePage";
 import { CategoryPage } from "../pages/category/CategoryPage";
  
@@ -153,10 +152,6 @@ export function AppRouter() {
             <Route
               path="/equipment"
               element={<Layout><EquipmentPage /></Layout>}
-             />
-            <Route
-              path="/equipment/:id"
-              element={<Layout><EquipmentDetailPage /></Layout>}
              />
             <Route
               path="/maintenance"

@@ -1,10 +1,9 @@
-import { NavLink, Link }  from "react-router-dom";
+import { NavLink }  from "react-router-dom";
 import {
   LayoutDashboard,
   Building2,
   Users,
   Dumbbell,
-  ArrowLeft,
   LogOut,
 } from "lucide-react";
  
@@ -96,19 +95,7 @@ export function AdminSidebar() {
  
   
       <SidebarFooter className="z-20">
-        {/* Back to app */}
-        <SidebarMenuButton className="cursor-pointer">
-         <Link
-          to="/gym"
-          className="flex items-center text-md text-muted-foreground
-                     hover:text-accent-foreground transition-colors p-2"
-        >
-          <ArrowLeft size={13} />
-          Back to app
-          
-         </Link>
-        </SidebarMenuButton>
-        {/* User info + logout */}
+     
         {user && (
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
