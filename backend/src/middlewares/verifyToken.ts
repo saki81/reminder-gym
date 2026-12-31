@@ -6,7 +6,6 @@ export const verifyToken = async (req: Request, res: Response, next: NextFunctio
      
     const token = req.cookies?.accessToken;
 
-    console.log("COOKIES:", req.cookies);
 
     if (!token) {
         return res.status(401).json({ message: "Unautorized" })
@@ -16,7 +15,6 @@ export const verifyToken = async (req: Request, res: Response, next: NextFunctio
 try {
 
     const decoded = verifyJwt(token) as { userId: string };
-    console.log("DECODED JWT:", decoded);
 
 
     const user = await prisma.user.findUnique({

@@ -377,7 +377,7 @@ export const getMe = async (req: Request, res: Response) => {
     return res.json({
       user: {
         ...safeUser,
-        role: activeAdmin?.role ?? "OWNER", 
+        role: activeAdmin?.role ?? (user.isStaffAccount ? "STAFF" : "OWNER"), 
       }, 
     }); 
     

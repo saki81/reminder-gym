@@ -12,7 +12,6 @@ import staffRoutes from "./routes/staff.routes.js"
 
 dotenv.config();
 
-console.log("DATABASE:",process.env.DATABASE_URL);
 
 const app = express();
 

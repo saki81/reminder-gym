@@ -44,7 +44,8 @@ export const GymForm = ({
 
   const { data: usersData, isLoading: usersLoading } = useAllUsers({
     status: "active",
-    limit: 100,
+    eligibleOwners: true,
+    limit: 50,
   });
 
   return (

@@ -568,6 +568,7 @@ export const acceptInvitation = async (req: Request, res: Response) => {
                     name,
                     emailVerified: true,
                     emailVerifiedAt: new Date(),
+                    isStaffAccount: true
                 },
             });
  

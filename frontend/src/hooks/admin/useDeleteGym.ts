@@ -11,6 +11,7 @@ export const useDeleteGym = () => {
     mutationFn: (id: string) => adminApi.deleteGym(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin", "gyms"] });
+       queryClient.invalidateQueries({ queryKey: ["admin-users"] });
       toast.success("Gym deleted successfully");
     },
     onError: (error) => {

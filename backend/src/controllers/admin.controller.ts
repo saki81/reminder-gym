@@ -82,12 +82,14 @@ export const getUsers = async (req: Request, res: Response) => {
        const status = req.query.status?.toString().trim();
        const role = req.query.role?.toString().trim(); 
        const gymId = req.query.gymId?.toString().trim();
+       const eligibleOwners = req.query.eligibleOwners?.toString().trim();
 
        const where = buildAdminUserFilters({
           search,
           status,
           role,
           gymId,
+          eligibleOwners
        });
 
        const [users, total] = await Promise.all([
@@ -361,6 +363,24 @@ export const deleteUser = async (req: Request, res: Response) => {
       return res.status(404).json({message: "User not found"});
     }
 
+    const adminRoles = await prisma.admin.findMany({
+      where: { userId: id },
+      select: { role: true}
+    });
+
+    if (adminRoles.some((r) => r.role === "ADMIN")) {
+      return res.status(409).json({
+        message: "Platform admin cannot be deleted",
+      });
+    }
+
+    if (adminRoles.some((r) => r.role === "OWNER")) {
+      return res.status(409).json({
+        message: "User owns a gym. Deactivate the user instead.",
+      });
+    }
+
+
      await prisma.user.delete({
       where: {
         id,
@@ -554,6 +574,29 @@ export const createGym = async (req: Request, res: Response) => {
          isActive: true,
         },
       });
+
+      if(!owner) {
+        return res.status(404).json({ message: "Owner user not found" });
+      }
+
+      if (!owner.isActive) {
+        return res.status(400).json({ message: "Owner user is active" });
+      }
+
+      const ownerRoles = await prisma.admin.findMany({
+        where: { userId: ownerId },
+        select: { role: true },
+      });
+
+       const isPlatformAdmin = ownerRoles.some((r) => r.role === "ADMIN");
+       const isStaffOnly =
+          ownerRoles.length > 0 && !ownerRoles.some((r) => r.role === "OWNER");
+
+      if (isPlatformAdmin || isStaffOnly) {
+        return res.status(400).json({
+        message: "This user cannot be a gym owner",
+      });
+    }
 
      if (!owner) {
       return res.status(404).json({

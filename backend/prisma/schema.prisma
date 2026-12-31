@@ -26,6 +26,8 @@ model User {
 
   isActive     Boolean     @default(true)
 
+  isStaffAccount Boolean   @default(false)
+
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
@@ -60,7 +62,7 @@ model Admin {
 
   role      AdminRole @default(OWNER)
   gymId     String?   // null za platform ADMIN
-  gym       Gym?      @relation(fields: [gymId], references: [id])
+  gym       Gym?      @relation(fields: [gymId], references: [id], onDelete: Cascade)
 
   createdAt DateTime  @default(now())
 
@@ -130,8 +132,8 @@ model Equipment {
   categoryId String
   category   Category  @relation(fields: [categoryId], references: [id])
 
-  userId     String
-  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String?
+  user       User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   gymId       String
   gym         Gym      @relation(fields: [gymId], references: [id], onDelete: Cascade)
@@ -181,8 +183,8 @@ model Maintenance {
   equipmentId String
   equipment  Equipment       @relation(fields: [equipmentId], references: [id], onDelete: Cascade)
 
-  userId      String
-  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String?
+  user        User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   gymId       String
   gym         Gym            @relation(fields: [gymId], references: [id], onDelete: Cascade)

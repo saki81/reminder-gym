@@ -40,6 +40,7 @@ interface UserTableProps {
 export const UserTable = ({ onViewDetails }: UserTableProps) => {
     const [page, setPage] = useState(1);
     const [search, setSearch] = useState("");
+    const [role, setRole] = useState<string>("all");
     const [status, setStatus] = useState<string>("all");
     const [pendingId, setPendingId] = useState<string | null>(null)
     const [deleteTarget, setDeleteTarget] = useState<{
@@ -52,6 +53,7 @@ export const UserTable = ({ onViewDetails }: UserTableProps) => {
         limit: PAGE_SIZE,
         search: search || undefined,
         status: status !== "all" ? status : undefined,
+        role: role !== "all" ? role : undefined,
     };
 
     const { data, isLoading, isFetching, isError } = useAllUsers(params);
@@ -70,12 +72,28 @@ export const UserTable = ({ onViewDetails }: UserTableProps) => {
         setPage(1);
     };
 
+    const handleRoleChange = (value: string | null) => {
+       if (!value) return;
+         setRole(value);
+         setPage(1);
+    };
+
+    const getRoleLabel = (user: AdminUser) => {
+       if (user.isPlatformAdmin) return "Platform Admin";
+       if (user.gyms.some((g) => g.role === "OWNER")) return "Owner";
+       if (user.gyms.some((g) => g.role === "STAFF")) return "Staff";
+        return "No gym";
+    };
+
    
     const handleStatusChange = (value: string | null) => {
       if (!value) return
       setStatus(value);
       setPage(1);
-}
+    }
+
+    const canDelete = (user: AdminUser) =>
+         !user.isPlatformAdmin && !user.gyms.some((g) => g.role === "OWNER");
 
     const handleConfirmDelete = () => {
      if (!deleteTarget) return;
@@ -106,6 +124,17 @@ export const UserTable = ({ onViewDetails }: UserTableProps) => {
             <SelectItem value="all">Svi statusi</SelectItem>
             <SelectItem value="active">Aktivni</SelectItem>
             <SelectItem value="inactive">Neaktivni</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Select value={role} onValueChange={handleRoleChange}>
+          <SelectTrigger className="w-full sm:w-74">
+            <SelectValue placeholder="Role" />
+          </SelectTrigger>
+          <SelectContent alignItemWithTrigger={false} className="w-full sm:w-74">
+            <SelectItem value="all">All roles</SelectItem>
+            <SelectItem value="OWNER">Owners</SelectItem>
+            <SelectItem value="STAFF">Staff</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -144,6 +173,7 @@ export const UserTable = ({ onViewDetails }: UserTableProps) => {
             <TableRow>
               <TableHead>Name</TableHead>
               <TableHead>Email</TableHead>
+              <TableHead>Role</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Verified</TableHead>
               <TableHead>Gyms</TableHead>
@@ -156,6 +186,9 @@ export const UserTable = ({ onViewDetails }: UserTableProps) => {
               <TableRow key={user.id}>
                 <TableCell className="font-medium">{user.name ?? "—"}</TableCell>
                 <TableCell className="text-muted-foreground">{user.email}</TableCell>
+                <TableCell>
+                    <Badge variant="outline">{getRoleLabel(user)}</Badge>
+                </TableCell>
                 <TableCell>
                   <Badge variant={user.isActive ? "default" : "secondary"}>
                     {user.isActive ? "Active" : "Inactive"}
@@ -205,6 +238,7 @@ export const UserTable = ({ onViewDetails }: UserTableProps) => {
                     <Button
                       variant="outline"
                       size="sm"
+                      disabled={!canDelete(user)}
                       onClick={() =>
                         setDeleteTarget({ id: user.id, label: user.name ?? user.email })
                       }

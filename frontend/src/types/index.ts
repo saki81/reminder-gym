@@ -210,7 +210,9 @@ export type GetUsersParams = {
   limit?: number;
   search?: string;
   status?: "active" | "inactive" | string;
+  role?: "OWNER" | "STAFF" | string;
   gymId?: string;
+  eligibleOwners?: boolean;
 }
 
 export type GetUsersResponse = {
