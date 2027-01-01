@@ -36,6 +36,7 @@ import { CategoryPage } from "../pages/category/CategoryPage";
 import { AdminPage } from "../pages/admin/AdminPage";
 import { AdminGymsPage } from "../pages/admin/AdminGymsPage";
 import { AdminUsersPage } from "../pages/admin/AdminUsersPage";
+import { AdminProfilePage } from "../pages/admin/AdminProfilePage";
 
 // Not found and Unauthorized pages
 import { NotFoundPage } from "../pages/NotFoundPage";
@@ -138,6 +139,7 @@ export function AppRouter() {
                <Route path="/admin/gyms/:gymId" element={<AdminLayout><AdminGymsPage /></AdminLayout>}/>
                <Route path="/admin/users" element={<AdminLayout><AdminUsersPage /></AdminLayout>} />
                <Route path="/admin/users/:userId" element={<AdminLayout><AdminUsersPage /></AdminLayout>}/>
+               <Route path="/admin/profile" element={<AdminLayout><AdminProfilePage /></AdminLayout>} />
             </Route>
        
 

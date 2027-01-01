@@ -108,7 +108,7 @@ export const AdminStatsChart = ({ data }: Props) => {
   ];
 
    return (
-     <div className="grid gap-4 lg:grid-cols-3 mt-6">
+     <div className="grid gap-4 lg:grid-cols-3 mt-4">
         <StatusDonut
           title="Users"
           description="Active and inactive users"
@@ -120,7 +120,7 @@ export const AdminStatsChart = ({ data }: Props) => {
           stats={data.gyms}
         />
 
-        <Card className="flex flex-col">
+        <Card >
           <CardHeader>
             <CardTitle>Comparison</CardTitle>
             <CardDescription>active vs inactive</CardDescription>
@@ -128,8 +128,8 @@ export const AdminStatsChart = ({ data }: Props) => {
           <CardContent className="flex-1">
             <ChartContainer config={statusConfig} className="h-[260] w-full">
              <BarChart data={barData} accessibilityLayer>
-               <CartesianGrid vertical={false} />
-               <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={8} />
+               <CartesianGrid vertical={false}/>
+               <XAxis dataKey="name" tickLine={false} axisLine={false} tickMargin={10} />
                <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={32} />
                <ChartTooltip content={<ChartTooltipContent />} />
                <ChartLegend content={<ChartLegendContent />} />
